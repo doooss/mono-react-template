@@ -1,0 +1,11 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'packages/config/*'
+  - 'e2e'
+
+# pnpm 11: dependency build scripts are blocked by default.
+# Allow only deps whose install script is required (native / prebuilt binaries).
+allowBuilds:
+  'esbuild': true
+  '@tailwindcss/oxide': true

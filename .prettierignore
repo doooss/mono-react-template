@@ -1,0 +1,15 @@
+node_modules
+apps/*/build
+apps/*/dist
+packages/*/dist
+apps/*/.react-router
+apps/*/coverage
+packages/*/coverage
+apps/*/test-results
+apps/*/playwright-report
+.turbo
+pnpm-lock.yaml
+
+# {{placeholder}} 템플릿 — prettier 가 { { id } } 로 깨뜨림
+agent-work/_templates/
+docs/adr/_template.md
