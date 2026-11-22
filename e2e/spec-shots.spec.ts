@@ -49,6 +49,11 @@ for (const spec of pages) {
         colorScheme: 'light',
       });
       try {
+        // 트래킹은 스크린샷 빌드에서 끄지만, 혹시 남은 태그도 외부로 나가지 않게
+        await context.route(
+          /googletagmanager\.com|google-analytics\.com/,
+          (r) => r.abort(),
+        );
         const page = await context.newPage();
         const response = await page.goto(`${appUrl(spec.app)}${spec.route}`, {
           waitUntil: 'networkidle',

@@ -24,9 +24,13 @@ export interface ShotSpec {
 export const appUrl = (app: AppName) => `http://localhost:${APPS[app]}`;
 
 function specApp(id: string): AppName {
-  const text = readFileSync(join(REPO_ROOT, 'docs/specs', `${id}.md`), 'utf8');
+  const text = readFileSync(
+    join(REPO_ROOT, 'docs/specs', `${id}.md`),
+    'utf8',
+  ).replace(/^\uFEFF/, '');
   const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? '';
-  const app = /^app:\s*([\w-]+)\s*$/m.exec(frontmatter)?.[1];
+  // 공용 파서와 같이 따옴표 · 줄 끝 주석(`app: static # …`)을 허용한다
+  const app = /^app:\s*['"]?([\w-]+)['"]?\s*(?:#.*)?$/m.exec(frontmatter)?.[1];
   if (!app || !(app in APPS))
     throw new Error(
       `docs/specs/${id}.md: frontmatter app 필요 (${Object.keys(APPS).join(' | ')}) — 어느 앱 화면인지`,

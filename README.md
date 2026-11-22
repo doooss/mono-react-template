@@ -38,7 +38,7 @@ agent-work/                  task 추적 + 출고 게이트
 | `apps/static` | `ssr: false` + `prerender: true` — 전 경로 HTML | `<path>/index.html` + `404.html` | 랜딩 · 소개 · 약관 (검색 · 공유 미리보기) | :3000     |
 | `apps/csr`    | `ssr: false` (SPA mode) — 브라우저 렌더         | `index.html` 셸                  | 로그인 뒤 · 사용자별 화면                 | :3001     |
 
-둘 다 React Router framework mode — 라우트 등록 · 사양 스크린샷 · `client-js` · 배포(nginx) 방식이 같다. 한쪽만 필요하면 다른 앱 폴더와 `docker/<app>.*` 를 지운다.
+둘 다 React Router framework mode — 라우트 등록 · 사양 스크린샷 · `client-js` · 배포(nginx) 방식이 같다. 한쪽만 필요하면 다른 앱의 `apps/<app>` · `docker/<app>.*` · 루트 `dev:<app>` 스크립트 · `e2e/plan.ts` `APPS` 항목 · `.github/labeler.yml` 항목을 지우고 `DEPLOY_APPS` 변수를 남는 앱으로 둔다 (`_deploy.yml` 기본값도).
 호스트 규칙 · 정적 호스팅(S3 · CDN · Netlify 등) 설정 → [docs/ci-cd.md](docs/ci-cd.md#4-배포--선택-deploy_enabledtrue).
 
 ## 트래킹 — 두 앱 공유 (`@repo/tracking`)

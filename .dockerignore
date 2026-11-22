@@ -1,5 +1,6 @@
 **/node_modules
 apps/*/build
+apps/*/build-spec
 apps/*/.react-router
 **/.turbo
 apps/*/dist

@@ -46,7 +46,7 @@ component 문서 섹션: `## 화면` (미리보기 스크린샷) / `## Props` / 
 - **component 미리보기** = `apps/static/src/routes/spec/components/<name>.tsx` (사양 `app: static`) (`routes.ts` spec 블록에 등록) — 변형 · 상태를 한 화면에. spec:shots 빌드(`SPEC_PREVIEW=1`)에서만 라우트가 등록되고 그 외 빌드는 404. 사양 `route: /spec/components/<name>`. 미리보기가 의미 없는 컴포넌트(provider 등)는 `screenshots: none`.
 - `route` = 실제 URL. 동적 세그먼트(`/users/:id`)는 예시 값으로 (`/users/1`) — CI 오류.
 - viewport: `desktop` 1440×900 · `mobile` 390×844. `screenshots` 필드 없음 = `[desktop]`, `none` / `[]` = 없음.
-- 사양 `app` 의 새 production 빌드(정적 파일 + 배포와 같은 호스트 규칙)를 전용 포트(static 3123 · csr 3124)에 띄워 찍는다 — 찍을 사양이 있는 앱만. `app` 이 없거나 모르는 값이면 실패. HTTP 리다이렉트 · HTTP ≥ 400 · 라우트 오류 화면(root ErrorBoundary — SPA 경로는 없는 URL 도 200) · 클라이언트 이동 = 실패.
+- 사양 `app` 의 새 production 빌드를 `build-spec/` (배포용 `build/` 와 분리, 트래킹 env 비움)에 만들어 전용 포트(static 3123 · csr 3124)에 띄워 찍는다 — 찍을 사양이 있는 앱만. `app` 이 없거나 모르는 값이면 실패. HTTP 리다이렉트 · HTTP ≥ 400 · 라우트 오류 화면(root ErrorBoundary — SPA 경로는 없는 URL 도 200) · 클라이언트 이동 = 실패.
 - 사양은 `docs/specs/pages/` · `components/` 바로 아래에만. 계획은 `.github/scripts/spec-pages.mjs` 가 CI 검증(`ship-gate.mjs`)과 같은 파서로 만든다.
 - CI: done task 의 page · component 사양마다 스크린샷 파일 검사 (없으면 error). 코드 커밋에서 사양 `code` 경로가 바뀌었는데 그 사양이 커밋에 없으면 warning (`Spec: pending` · `Spec: none` 이면 생략).
 - 데이터 의존 화면은 결정적 상태(mock / seed)로 찍는다. 상태별 이미지는 미지원 — `## 상태` 표로 기술.

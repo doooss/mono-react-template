@@ -46,7 +46,6 @@ export function Layout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <TrackingNoScript config={tracking} />
-        <PageViewTracker />
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -56,7 +55,13 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <>
+      {/* page_view = 실제 화면이 그려진 뒤 (Layout 이 감싸는 HydrateFallback 단계 제외) */}
+      <PageViewTracker />
+      <Outlet />
+    </>
+  );
 }
 
 // 404.html 의 본문 — 없는 경로에서 JS 가 404 화면(ErrorBoundary)을 그리기 전까지 보인다.
@@ -72,6 +77,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
       data-route-error={status}
       className="flex min-h-screen flex-col items-center justify-center gap-2 p-8"
     >
+      <PageViewTracker />
       <h1 className="text-2xl font-bold">
         {status === 404 ? '페이지를 찾을 수 없습니다' : '문제가 발생했습니다'}
       </h1>

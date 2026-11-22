@@ -13,7 +13,8 @@
 
 - `@repo/tracking` (JIT) — `TrackingHead` (dataLayer · Consent Mode default · GTM 로더 inline script) · `TrackingNoScript` · `PageViewTracker` (첫 화면 + 이동마다 `page_view`, 키 = path + query) · `track()` · `updateConsent()`. 두 앱 root 가 같은 컴포넌트를 쓴다.
 - 설정 = 저장소 루트 `.env*` 의 `VITE_GTM_ID` · `VITE_GTM_AUTH` · `VITE_GTM_PREVIEW` · `VITE_CONSENT_DEFAULT` — 두 앱 `envDir: '../..'`. `readTrackingConfig()` 가 형식을 검증하고, 틀리면 빌드가 실패한다 (값이 inline script 에 들어가므로).
-- 스니펫은 빌드 시 HTML 에 들어간다 (static 경로별 HTML · 404.html · csr index.html) → 앱 JS 보다 먼저 GTM 시작.
+- 스니펫은 빌드 시 HTML 에 들어간다 (static 경로별 HTML · 404.html · csr index.html) → 앱 JS 보다 먼저 GTM 시작. 배포 이미지는 GitHub Variables 를 build-arg 로 받는다 (`.env*` 는 이미지 밖).
+- `page_view` 는 `Layout` 이 아니라 root 화면 · ErrorBoundary 에서 — 셸(HydrateFallback) 단계 · 리다이렉트 중인 URL 을 보내지 않는다.
 - 이벤트 타입 = 앱마다 `TrackEvents` 모듈 확장 (`src/tracking.ts`) — 선언 안 한 이벤트는 컴파일 오류.
 
 ## Alternatives

@@ -87,11 +87,11 @@ main 직접 PR 머지 (hotfix) ─► [Hotfix Release] patch 태그 + develop �
 | Docker (기본 파이프라인)   | [static.Dockerfile](../docker/static.Dockerfile) · [static.nginx.conf](../docker/static.nginx.conf) | [csr.Dockerfile](../docker/csr.Dockerfile) · [csr.nginx.conf](../docker/csr.nginx.conf) |
 | Netlify · Cloudflare Pages | `build/client` 업로드 — `404.html` 을 자동으로 쓴다                                                 | `_redirects` 에 `/* /index.html 200`                                                    |
 | S3 + CloudFront 등 CDN     | `/x` → `/x/index.html` 재작성 함수 + 오류 문서 `404.html` (404)                                     | 없는 객체(403/404) → `/index.html` 200 응답                                             |
-| 로컬 확인                  | `pnpm build && pnpm start` → :3000 (sirv, 없는 경로는 기본 404)                                     | :3001 (sirv `--single`)                                                                 |
+| 로컬 확인 (근사)           | `pnpm build && pnpm start` → :3000 (sirv — 없는 경로는 404.html 아닌 빈 404)                        | :3001 (sirv `--single` — 점 든 경로는 404)                                              |
 
 - HTML 은 `no-cache`, `/assets/*` (해시 파일명) 은 장기 캐시.
 - csr 은 없는 URL 도 HTTP 200 — 404 화면은 앱이 그린다. static 은 HTTP 404 + 같은 404 화면.
-- 트래킹(`VITE_GTM_*`)은 빌드 시 HTML 에 들어간다 — 이미지 빌드에 `ARG` 로 넘긴다 (`.env*` 는 이미지에 안 들어감, `.dockerignore`).
+- 트래킹(`VITE_GTM_*`)은 빌드 시 HTML 에 들어간다 — `.env*` 는 이미지에 안 들어가므로(`.dockerignore`) `_deploy.yml` 이 GitHub Variables 를 build-arg 로 넘긴다. 없으면 트래킹 끔.
 
 ### Docker 파이프라인
 
@@ -101,11 +101,12 @@ main 직접 PR 머지 (hotfix) ─► [Hotfix Release] patch 태그 + develop �
 2. `ghcr.io/<owner>/<repo>-<app>:<tag>` + `:<env>-latest` push (GITHUB_TOKEN).
 3. environment secret `DEPLOY_WEBHOOK_URL` 이 있으면 POST `{ image, environment, app }` — 호스팅 재배포 훅.
 
-| 설정                 | 위치                                    | 기본               |
-| -------------------- | --------------------------------------- | ------------------ |
-| `DEPLOY_APPS`        | variable (JSON 배열)                    | `["static","csr"]` |
-| `DEPLOY_WEBHOOK_URL` | environment(`sandbox` / `prod`) secret  | 없음 = push 까지만 |
-| 승인 게이트          | environment `prod` → required reviewers | 없음               |
+| 설정                                                                          | 위치                                           | 기본               |
+| ----------------------------------------------------------------------------- | ---------------------------------------------- | ------------------ |
+| `DEPLOY_APPS`                                                                 | variable (JSON 배열)                           | `["static","csr"]` |
+| `DEPLOY_WEBHOOK_URL`                                                          | environment(`sandbox` / `prod`) secret         | 없음 = push 까지만 |
+| `VITE_GTM_ID` · `VITE_GTM_AUTH` · `VITE_GTM_PREVIEW` · `VITE_CONSENT_DEFAULT` | variable (저장소 또는 environment) — build-arg | 없음 = 트래킹 끔   |
+| 승인 게이트                                                                   | environment `prod` → required reviewers        | 없음               |
 
 수동 재배포 / 롤백: **Actions → Deploy (reusable) → Run workflow** (environment · tag).
 로컬 이미지: `pnpm docker:build` (`static:local` · `csr:local`) → `docker run -p 8080:8080 static:local`.

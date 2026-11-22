@@ -92,6 +92,12 @@ jobs:
           context: .
           file: docker/${{ matrix.app }}.Dockerfile
           push: true
+          # 트래킹 설정 (VITE_* = 공개 값) — Settings → Variables (environment 별로 덮어쓰기 가능)
+          build-args: |
+            VITE_GTM_ID=${{ vars.VITE_GTM_ID }}
+            VITE_GTM_AUTH=${{ vars.VITE_GTM_AUTH }}
+            VITE_GTM_PREVIEW=${{ vars.VITE_GTM_PREVIEW }}
+            VITE_CONSENT_DEFAULT=${{ vars.VITE_CONSENT_DEFAULT }}
           labels: |
             org.opencontainers.image.version=${{ inputs.tag }}
             org.opencontainers.image.revision=${{ github.sha }}

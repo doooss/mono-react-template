@@ -17,7 +17,7 @@ React(Router · Vite) 모노레포 + 커밋 단위 CI/CD + "현재 사양과 흐
 | id                             | 제목                                                       | 상태     |
 | ------------------------------ | ---------------------------------------------------------- | -------- |
 | 261121_001_monorepo-bootstrap  | React Router 모노레포 + 정적 배포(prerender) + 출고 게이트 | progress |
-| 261122_001_static-csr-tracking | static · csr 앱 분리 + 공유 트래킹(GTM)                    | progress |
+| 261122_001_static-csr-tracking | static · csr 앱 분리 + 공유 트래킹(GTM)                    | done     |
 
 ## 백로그
 

@@ -49,7 +49,7 @@ React 프론트엔드 모노레포 템플릿. pnpm 11 + Turborepo + React Router
 pnpm dev:static                   # http://localhost:3000 (정적 사이트)
 pnpm dev:csr                      # http://localhost:3001 (CSR 앱)
 pnpm check-types && pnpm lint && pnpm test
-pnpm build && pnpm start          # 정적 빌드 → 배포와 같은 규칙으로 서빙 (:3000 · :3001)
+pnpm build && pnpm start          # 정적 빌드 → sirv 로 서빙 (:3000 · :3001, 호스트 규칙 근사 — 정본 nginx)
 pnpm spec:shots                   # page · component 사양 route → 스크린샷 (SPEC=<id> 지정)
 pnpm spec:shots:changed           # 작업 중 바뀐 코드의 사양만 다시 찍기
 pnpm client-js                    # 경로별 초기 로드 JS + HTML/SPA (build 후) · pnpm analyze = 모듈 treemap

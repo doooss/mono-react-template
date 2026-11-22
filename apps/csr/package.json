@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "react-router dev",
     "build": "react-router build",
-    "start": "sirv build/client --single --port ${PORT:-3001}",
+    "start": "sirv ${BUILD_DIR:-build}/client --single --port ${PORT:-3001}",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
     "check-types": "react-router typegen && tsc --noEmit",

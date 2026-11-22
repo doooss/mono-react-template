@@ -41,11 +41,11 @@ packages/tracking/src/      GTM 스니펫 · dataLayer · page_view (@repo/track
 | `static` | 모든 정적 경로 `<path>/index.html` (내용 포함, 로드 후 hydrate) + `404.html` | 검색 노출 · 공유 미리보기 · 첫 화면 속도 |
 | `csr`    | `index.html` (root 셸만) → 브라우저가 모든 라우트 렌더                       | 로그인 뒤 화면 · 사용자별 데이터         |
 
-- 호스트 규칙 — static: 파일 → `<path>/index.html` → `/404.html` (404) · csr: 파일 → `/index.html` (200). nginx `docker/<app>.nginx.conf` · 로컬 `pnpm start` (sirv) 가 같은 규칙.
+- 호스트 규칙 — static: 파일 → `<path>/index.html` → `/404.html` (404) · csr: 파일 → `/index.html` (200). 정본 = nginx `docker/<app>.nginx.conf`. 로컬 `pnpm start` (sirv) 는 근사 — static 의 없는 경로는 빈 404 (404.html 안 씀), csr 은 점(`.`) 든 경로를 404 로.
 - static 의 모든 경로와 두 앱의 root 는 빌드 시 Node 에서 렌더된다 → 렌더 중 `window` · `document` · `localStorage` 접근 금지 (effect · 이벤트 핸들러에서만).
-- static: 데이터 = `loader` (빌드 시 한 번 실행돼 HTML 에 고정) 또는 `clientLoader`. 동적 경로(`/posts/:id`)는 값을 나열해야 HTML 이 된다 (`prerender: ['/', '/posts/1']` 또는 async 함수) — 나열 안 하면 404. `action` · `headers` 불가.
+- static: 데이터 = `loader` (빌드 시 한 번 실행돼 HTML 에 고정) 또는 `clientLoader`. 동적 경로(`/posts/:id`)는 값을 나열해야 HTML 이 된다 (`prerender: ({ getStaticPaths }) => [...getStaticPaths(), '/posts/1']`) — 나열 안 한 동적 경로는 **빌드 실패** (404.html 이 HTTP 404 로 정상 화면을 그리게 되므로). 판정 = 빌드된 HTML 이 React Router `matchRoutes` 로 그 라우트에 매칭되는지 (`buildEnd`). 루트 catch-all(`*`)은 404 화면용이라 예외. `action` · `headers` 불가.
 - csr: 데이터 = `clientLoader` (브라우저). 없는 URL 도 HTTP 200 — 404 화면은 root `ErrorBoundary`.
-- 트래킹 = 두 앱 root 의 `TrackingHead` · `TrackingNoScript` · `PageViewTracker` (`@repo/tracking`). 설정 = 루트 `.env*` `VITE_GTM_*` (두 앱 `envDir`). 이벤트 = `track()` + 앱 `src/tracking.ts` 의 `TrackEvents` → [flows/tracking.md](../../docs/specs/flows/tracking.md).
+- 트래킹 = 두 앱 root 의 `TrackingHead` · `TrackingNoScript` (Layout) · `PageViewTracker` (`App` · `ErrorBoundary` — Layout 아님) (`@repo/tracking`). 설정 = 루트 `.env*` `VITE_GTM_*` (두 앱 `envDir`). 이벤트 = `track()` + 앱 `src/tracking.ts` 의 `TrackEvents` → [flows/tracking.md](../../docs/specs/flows/tracking.md).
 
 ## 규칙
 

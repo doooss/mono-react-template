@@ -9,8 +9,8 @@ code:
     packages/ui/src/components/button.tsx,
     apps/static/src/routes/spec/components/button.tsx,
   ]
-updated: 2026-11-21
-refs: 261121_001_monorepo-bootstrap
+updated: 2026-11-22
+refs: 261122_001_static-csr-tracking
 ---
 
 # Button
