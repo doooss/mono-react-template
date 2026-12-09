@@ -22,8 +22,6 @@ apps/*/test-results/
 apps/*/playwright-report/
 apps/*/blob-report/
 apps/*/playwright/.cache/
-e2e/test-results/
-e2e/playwright-report/
 
 # env files (commit only *.example)
 .env*

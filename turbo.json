@@ -25,22 +25,13 @@
     "dev": {
       "cache": false,
       "persistent": true,
-      "passThroughEnv": ["PORT", "SPEC_PREVIEW"]
+      "passThroughEnv": ["PORT"]
     },
     "start": {
       "dependsOn": ["build"],
       "cache": false,
       "persistent": true,
       "passThroughEnv": ["PORT"]
-    },
-    "spec:shots": {
-      "cache": false,
-      "passThroughEnv": [
-        "SPEC",
-        "SPEC_CHANGED",
-        "SPEC_SHOTS_PORT",
-        "PLAYWRIGHT_*"
-      ]
     }
   }
 }

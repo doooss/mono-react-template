@@ -24,6 +24,11 @@ COPY --from=prune /repo/out/json/ .
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 COPY --from=prune /repo/out/full/ .
+# 트래킹(공유 설정) — 배포 파이프라인이 저장소 / environment 변수에서 build-arg 로 넘긴다. 없으면 트래킹 끔
+ARG VITE_GTM_ID
+ARG VITE_GTM_AUTH
+ARG VITE_GTM_PREVIEW
+ARG VITE_CONSENT_DEFAULT
 RUN pnpm turbo run build --filter=static
 
 # 3) runtime: static files only — 라우팅 규칙은 docker/static.nginx.conf

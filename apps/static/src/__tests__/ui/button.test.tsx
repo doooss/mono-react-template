@@ -1,4 +1,4 @@
-// @repo/ui 는 자체 test runner 가 없다 — 공유 컴포넌트 테스트는 web 의 Vitest 에서 (docs/specs/components/button.md)
+// @repo/ui 는 자체 test runner 가 없다 — 공유 컴포넌트 테스트는 web 의 Vitest 에서
 import { Button } from '@repo/ui/components/button';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';

@@ -6,7 +6,7 @@
     "dev": "turbo run dev",
     "dev:static": "turbo run dev --filter=static",
     "dev:csr": "turbo run dev --filter=csr",
-    "start": "turbo run start --filter=static --filter=csr",
+    "start": "turbo run start --filter='./apps/*'",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "check-types": "turbo run check-types",
@@ -14,25 +14,19 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "clean": "rm -rf apps/*/build apps/*/.react-router packages/*/dist; find . -name '.turbo' -type d -not -path '*/node_modules/*' -prune -exec rm -rf {} + 2>/dev/null; echo 'Clean complete'",
-    "spec:shots": "pnpm --filter e2e spec:shots",
-    "spec:shots:changed": "SPEC_CHANGED=1 pnpm --filter e2e spec:shots",
     "client-js": "node scripts/client-js.mjs",
     "analyze": "pnpm --filter './apps/*' analyze",
-    "docker:build": "docker build -f docker/static.Dockerfile -t static:local . && docker build -f docker/csr.Dockerfile -t csr:local .",
-    "task:new": "node scripts/agent-work.mjs new",
-    "task:status": "node scripts/agent-work.mjs status",
-    "adr:new": "node scripts/agent-work.mjs adr",
-    "ship:check": "node scripts/agent-work.mjs check"
+    "docker:build": "for f in docker/*.Dockerfile; do app=$(basename \"$f\" .Dockerfile); docker build -f \"$f\" -t \"$app:local\" . || exit 1; done"
   },
   "devDependencies": {
     "@repo/prettier-config": "workspace:*",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "turbo": "^2.11.13",
     "typescript": "6.0.3"
   },
   "prettier": "@repo/prettier-config",
-  "packageManager": "pnpm@11.5.2",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=22.22"
   }

@@ -46,7 +46,6 @@ export function Layout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <TrackingNoScript config={tracking} />
-        <PageViewTracker />
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -56,7 +55,13 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <>
+      {/* page_view = 실제 화면이 그려진 뒤 (Layout 이 감싸는 HydrateFallback 단계 제외) */}
+      <PageViewTracker />
+      <Outlet />
+    </>
+  );
 }
 
 // index.html 의 본문 — 모든 경로에서 JS 가 라우트를 그리기 전까지 보인다.
@@ -64,14 +69,12 @@ export function HydrateFallback() {
   return null;
 }
 
-// 없는 경로(404 — SPA 라 HTTP 는 200) · 렌더 오류. data-route-error 는 spec:shots 가 오류 화면을 사양 이미지로 저장하지 않게 하는 표식.
+// 없는 경로(404 — SPA 라 HTTP 는 200) · 렌더 오류.
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const status = isRouteErrorResponse(error) ? error.status : 500;
   return (
-    <main
-      data-route-error={status}
-      className="flex min-h-screen flex-col items-center justify-center gap-2 p-8"
-    >
+    <main className="flex min-h-screen flex-col items-center justify-center gap-2 p-8">
+      <PageViewTracker />
       <h1 className="text-2xl font-bold">
         {status === 404 ? '페이지를 찾을 수 없습니다' : '문제가 발생했습니다'}
       </h1>
