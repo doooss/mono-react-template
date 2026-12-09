@@ -6,7 +6,6 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
-    // e2e/ = Playwright (spec:shots), not Vitest.
     include: ['src/**/*.test.{ts,tsx}'],
   },
 });

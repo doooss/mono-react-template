@@ -29,8 +29,6 @@ export const ignores = {
     'dist/**',
     'out/**',
     'build/**',
-    // spec:shots 빌드 (e2e) — 배포 build/ 와 분리된 폴더
-    'build-spec/**',
     'coverage/**',
     'test-results/**',
     'playwright-report/**',

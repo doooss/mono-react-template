@@ -88,8 +88,6 @@ function assertDynamicRoutesPrerendered(
 
 export default {
   appDirectory: 'src',
-  // spec:shots 빌드(컴포넌트 미리보기 포함)는 배포 빌드와 다른 폴더 — 미리보기가 build/ 에 남지 않게
-  buildDirectory: process.env.SPEC_PREVIEW === '1' ? 'build-spec' : 'build',
   // 런타임 서버 없음 — 배포 산출물 = 정적 파일 (build/client)
   ssr: false,
   prerender: true,

@@ -114,8 +114,7 @@ function report(app) {
         chunks: urls.size,
       };
     })
-    // /spec/* = 사양 미리보기 (spec:shots 빌드 전용) — 사용자 라우트가 아니다
-    .filter((r) => (only ? r.route === only : !r.route.startsWith('/spec/')))
+    .filter((r) => !only || r.route === only)
     .sort(
       (a, b) => b.gzipBytes - a.gzipBytes || a.route.localeCompare(b.route),
     );

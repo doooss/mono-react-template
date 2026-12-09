@@ -5,7 +5,6 @@ node_modules
 
 # build output (앱 / 패키지 루트에만 — src 아래 같은 이름의 라우트 폴더는 추적)
 apps/*/build/
-apps/*/build-spec/
 apps/*/dist/
 packages/*/dist/
 *.tsbuildinfo
@@ -23,8 +22,6 @@ apps/*/test-results/
 apps/*/playwright-report/
 apps/*/blob-report/
 apps/*/playwright/.cache/
-e2e/test-results/
-e2e/playwright-report/
 
 # env files (commit only *.example)
 .env*

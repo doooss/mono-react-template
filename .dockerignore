@@ -1,6 +1,5 @@
 **/node_modules
 apps/*/build
-apps/*/build-spec
 apps/*/.react-router
 **/.turbo
 apps/*/dist
@@ -12,7 +11,6 @@ apps/*/playwright-report
 .git
 .github
 .claude
-agent-work
 docs
 **/.env*
 !**/.env.example

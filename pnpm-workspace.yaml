@@ -2,9 +2,8 @@ packages:
   - 'apps/*'
   - 'packages/*'
   - 'packages/config/*'
-  - 'e2e'
 
-# pnpm 11: dependency build scripts are blocked by default.
+# pnpm 11+ (incl. 12): dependency build scripts are blocked by default (strictDepBuilds).
 # Allow only deps whose install script is required (native / prebuilt binaries).
 allowBuilds:
   'esbuild': true

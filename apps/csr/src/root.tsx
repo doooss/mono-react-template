@@ -69,14 +69,11 @@ export function HydrateFallback() {
   return null;
 }
 
-// 없는 경로(404 — SPA 라 HTTP 는 200) · 렌더 오류. data-route-error 는 spec:shots 가 오류 화면을 사양 이미지로 저장하지 않게 하는 표식.
+// 없는 경로(404 — SPA 라 HTTP 는 200) · 렌더 오류.
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const status = isRouteErrorResponse(error) ? error.status : 500;
   return (
-    <main
-      data-route-error={status}
-      className="flex min-h-screen flex-col items-center justify-center gap-2 p-8"
-    >
+    <main className="flex min-h-screen flex-col items-center justify-center gap-2 p-8">
       <PageViewTracker />
       <h1 className="text-2xl font-bold">
         {status === 404 ? '페이지를 찾을 수 없습니다' : '문제가 발생했습니다'}
